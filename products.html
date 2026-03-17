@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Scaffolding Gallery</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Reliable Scaffolding Partner - Offering rental, manufacturing, and custom installation services for construction, events, and maintenance. High-quality aluminum, MS, and mobile scaffolding solutions.">
+    <meta name="keywords" content="scaffolding rental, scaffolding manufacturing, aluminum scaffolding, MS scaffolding, mobile scaffolding, adjustable props, centering sheets, cuplocks, construction scaffolding, event scaffolding, industrial maintenance">
+    <title>Scaffolding Solutions | Rent & Manufacturing</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+
+
+
+<style>
+
+body{
+font-family: 'Poppins', sans-serif;
+background:#f8f9fa;
+ background: linear-gradient(
+135deg,
+#dae3ef 0%,   /* light blue */
+#f4f0e2 50%,  /* light warm yellow */
+#dae2eb 100%  /* soft grey-blue */
+);
+}
+
+/* Section title */
+
+.section-title h2{
+font-weight:700;
+color:#2c3e50;
+}
+
+.section-title p{
+color:#777;
+}
+
+/* FILTER BUTTONS */
+
+#gallery-filters{
+list-style:none;
+display:flex;
+justify-content:center;
+gap:15px;
+padding:0;
+margin-bottom:40px;
+}
+
+#gallery-filters li{
+padding:8px 20px;
+background:#e9ecef;
+cursor:pointer;
+border-radius:25px;
+font-size:14px;
+transition:0.3s;
+}
+
+#gallery-filters li.active,
+#gallery-filters li:hover{
+background:#1abc9c;
+color:white;
+}
+
+/* GALLERY GRID */
+
+gallery{
+    margin-top:140px;
+}
+
+.gallery-container{
+display:flex;
+flex-wrap:wrap;
+gap:25px;
+justify-content:center;
+}
+
+/* PRODUCT CARD */
+
+.gallery-item{
+width:300px;
+background:white;
+border-radius:12px;
+overflow:hidden;
+cursor:pointer;
+box-shadow:0 6px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+.gallery-item:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+
+.gallery-item img{
+width:100%;
+height:210px;
+object-fit:cover;
+}
+
+/* CARD TITLE */
+
+.product-info{
+padding:15px;
+text-align:center;
+font-weight:600;
+color:#34495e;
+background:white;
+}
+
+/* PRODUCT DETAILS PAGE */
+
+#product-page{
+display:none;
+padding:80px 40px 60px;
+}
+
+/* LAYOUT */
+
+.product-layout{
+display:flex;
+gap:50px;
+align-items:center;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:0px;
+}
+
+/* IMAGE SECTION */
+
+section{
+padding-top:120px;
+}
+
+.product-left{
+flex:1;
+min-width:320px;
+text-align:center;
+}
+
+.product-left img{
+width:100%;
+max-width:420px;
+border-radius:12px;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+transition:0.4s;
+}
+
+.product-left img:hover{
+transform:scale(1.03);
+}
+
+/* TEXT SIDE */
+
+.product-right{
+flex:1;
+min-width:320px;
+background: #eef5fb;
+padding:45px;
+}
+
+.product-right h2{
+font-weight:700;
+margin-bottom:15px;
+color:#2c3e50;
+}
+
+.product-right p{
+line-height:1.7;
+color:#555;
+}
+
+/* PRICE BOX */
+
+.price-box{
+margin-top:20px;
+background:white;
+border-radius:12px;
+padding:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+max-width:320px;
+}
+
+.price-box h4{
+margin-bottom:15px;
+font-weight:600;
+color:#1abc9c;
+}
+
+/* PRICE ROW */
+
+.price-row{
+display:flex;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #eee;
+font-weight:500;
+}
+
+.price-row:last-child{
+border-bottom:none;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+padding:10px 22px;
+border:none;
+background:#1abc9c;
+color:white;
+border-radius:30px;
+font-weight:500;
+margin-top:20px;
+margin-bottom:30px;
+transition:0.3s;
+}
+
+.back-btn:hover{
+background:#16a085;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.product-layout{
+flex-direction:column;
+text-align:center;
+}
+
+.price-box{
+margin:auto;
+}
+
+}
+
+</style>
+
+
+</head>
+<body>
+
+    <header id="header" class="fixed-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                     <div class="logo">Scaffold<span>Co</span></div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="./index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./aboutus.html">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./services.html">Services</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                             <a class="nav-link" href="./products.html" >
+                                Products
+                             </a>
+                             
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link" href="./blog.html">Blog</a>
+                    </li>
+                        
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="./contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item" id="registerNav">
+                                <a class="nav-link" href="./register.html">Register</a>
+                            </li>
+
+                            <li class="nav-item" id="loginNav">
+                                <a class="nav-link" href="./login.html">Login</a>
+                            </li>
+                       <li class="nav-item" id="profileIcon" style="display:none;">
+                        <a class="nav-link" href="dashboard.html">
+                        <i class="fas fa-user-circle fa-xl text-warning"></i>
+                        </a>
+                        </li>
+
+                        <li class="nav-item" id="logoutNav" style="display:none;">
+                        <a class="nav-link text-danger" href="#" onclick="logout()">
+                        Logout
+                        </a>
+                        </li>
+
+                        <li class="nav-item">
+                        <button id="darkModeToggle" class="dark-toggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        </li><br>
+                        <li>
+                            <label class="direction-switch">
+                            <input type="checkbox" id="dirToggle">
+                            <span class="slider"></span>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Product Gallery</h2>
+<p>Visual Showcase of Our Scaffolding Products</p>
+</div>
+
+
+<ul id="gallery-filters">
+<li class="active" onclick="filterProducts('*',this)">All</li>
+<li onclick="filterProducts('aluminum',this)">Aluminum</li>
+<li onclick="filterProducts('ms',this)">MS Steel</li>
+<li onclick="filterProducts('mobile',this)">Mobile</li>
+<li onclick="filterProducts('accessories',this)">Accessories</li>
+</ul>
+
+
+
+<div class="gallery-container">
+
+<div class="gallery-item aluminum mobile" onclick="showProduct('aluminumTower',this)">
+<img src="https://raw.githubusercontent.com/farazc60/Project-Images/refs/heads/main/scaffolding-templates/modular-mobile-scaffold-towers.webp">
+<div class="product-info">Aluminum Mobile Tower</div>
+</div>
+
+
+<div class="gallery-item ms" onclick="showProduct('msFrame',this)">
+<img src="https://raw.githubusercontent.com/farazc60/Project-Images/refs/heads/main/scaffolding-templates/hframe%20scaffolding.jpeg">
+<div class="product-info">MS H Frame</div>
+</div>
+
+
+<div class="gallery-item accessories ms" onclick="showProduct('props',this)">
+<img src="https://raw.githubusercontent.com/farazc60/Project-Images/refs/heads/main/scaffolding-templates/msprops.jpeg">
+<div class="product-info">Props and Jacks</div>
+</div>
+
+
+<div class="gallery-item mobile aluminum" onclick="showProduct('stairTower',this)">
+<img src="https://raw.githubusercontent.com/farazc60/Project-Images/refs/heads/main/scaffolding-templates/aluminium_scaffolding_stairway_model.png">
+<div class="product-info">Stairway Tower</div>
+</div>
+
+
+<div class="gallery-item ms accessories" onclick="showProduct('cuplock',this)">
+<img src="https://raw.githubusercontent.com/farazc60/Project-Images/refs/heads/main/scaffolding-templates/cuplock_scaffolding.png">
+<div class="product-info">Cuplock System</div>
+</div>
+
+
+<div class="gallery-item ms" onclick="showProduct('largeMS',this)">
+<img src="https://raw.githubusercontent.com/farazc60/Project-Images/refs/heads/main/scaffolding-templates/Large_Scale_MS_Scaffold.jpeg">
+<div class="product-info">Large MS Scaffold</div>
+</div>
+
+
+</div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- PRODUCT PAGE -->
+
+<section id="product-page">
+
+<button class="back-btn" onclick="goBack()">⬅ Back</button>
+
+<div class="product-layout">
+
+<div class="product-left">
+<img id="product-image">
+</div>
+
+<div class="product-right">
+
+<h2 id="product-title"></h2>
+
+<p id="product-desc-top"></p>
+
+<div class="price-box">
+
+<h4>Rental Price</h4>
+
+<div class="price-row">
+<span>1 Day</span>
+<span id="price1"></span>
+</div>
+
+<div class="price-row">
+<span>3 Days</span>
+<span id="price3"></span>
+</div>
+
+<div class="price-row">
+<span>7 Days</span>
+<span id="price7"></span>
+</div>
+
+<div class="price-row">
+<span>1 Month</span>
+<span id="price30"></span>
+</div>
+
+</div><br>
+
+<p id="product-desc-bottom"></p>
+</div>
+</div>
+
+</section>
+
+
+ <footer id="footer" class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-4 col-md-12 footer-info">
+                        <a class="navbar-brand" href="#">
+                     <div class="logo">Scaffold<span>Co</span></div>
+                </a>
+                        <p>Your trusted partner for comprehensive scaffolding solutions, prioritizing safety, quality, and reliability for projects of all scales.</p>
+                        <div class="social-links mt-3">
+                            <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-6 footer-links">
+                        <h4>Useful Links</h4>
+                        <ul>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#hero">Home</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#about">About us</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Services</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#products">Products</a></li>
+                             <li><i class="fas fa-chevron-right"></i> <a href="#gallery">Gallery</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#">Terms of service</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#">Privacy policy</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-6 footer-links">
+                        <h4>Our Services</h4>
+                         <ul>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Scaffolding Rental</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Scaffolding Manufacturing</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Custom Installation</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Design & Consultation</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="#services">Safety Inspections</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+                        <h4>Contact Us</h4>
+                        <p>
+                            A123 Industrial Estate <br>
+                            Example Street, City<br>
+                            State 12345 <br>
+                            India <br><br>
+                            <strong>Phone:</strong> <a href="tel:+911234567890" class="text-white text-decoration-none">+91 12345 67890</a><br>
+                            <strong>Email:</strong> <a href="mailto:info@example.com" class="text-white text-decoration-none">info@example.com</a><br>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="copyright">
+                © Copyright <strong><span>codewithVenu.com</span></strong>. All Rights Reserved
+            </div>
+            <div class="credits">
+                Designed by <a href="#">CodewithVenu</a>
+            </div>
+        </div>
+    </footer><a href="#" class="scroll-to-top d-flex align-items-center justify-content-center"><i class="fas fa-arrow-up"></i></a>
+
+
+
+<script>
+
+let lastFilter="*";
+
+const products = {
+
+aluminumTower:{
+title:"Aluminum Mobile Tower",
+descTop:"Lightweight aluminum scaffolding tower used for maintenance and construction work.",
+descBottom:"Easy to move and assemble for indoor and outdoor work.",
+price1:"₹300",
+price3:"₹800",
+price7:"₹1500",
+price30:"₹4500"
+},
+
+msFrame:{
+title:"MS H Frame",
+descTop:"Heavy duty mild steel H-frame scaffolding designed for strong structural support.",
+descBottom:"Commonly used in building construction and large scale projects.",
+price1:"₹250",
+price3:"₹700",
+price7:"₹1300",
+price30:"₹3800"
+},
+
+props:{
+title:"Adjustable Props & Jacks",
+descTop:"Adjustable props provide temporary vertical support during construction.",
+descBottom:"Strong steel construction ensures stability and safety.",
+price1:"₹120",
+price3:"₹300",
+price7:"₹600",
+price30:"₹1500"
+},
+
+stairTower:{
+title:"Aluminum Stairway Tower",
+descTop:"Mobile stairway tower for safe vertical access at construction sites.",
+descBottom:"Made with aluminum structure for easy mobility and high safety.",
+price1:"₹350",
+price3:"₹900",
+price7:"₹1700",
+price30:"₹4800"
+},
+
+cuplock:{
+title:"Cuplock Scaffolding System",
+descTop:"Highly durable cuplock scaffolding system used in large infrastructure projects.",
+descBottom:"Provides quick assembly and strong load bearing capacity.",
+price1:"₹280",
+price3:"₹750",
+price7:"₹1400",
+price30:"₹4000"
+},
+
+largeMS:{
+title:"Large Scale MS Scaffold",
+descTop:"Heavy duty scaffolding structure designed for large construction projects.",
+descBottom:"Strong MS steel build ensures long durability and stability.",
+price1:"₹400",
+price3:"₹1100",
+price7:"₹2000",
+price30:"₹5500"
+}
+
+};
+
+
+
+// check login status when page loads
+document.addEventListener("DOMContentLoaded", function () {
+
+    let user = localStorage.getItem("loggedInUser");
+
+    let loginNav = document.getElementById("loginNav");
+    let registerNav = document.getElementById("registerNav");
+    let logoutNav = document.getElementById("logoutNav");
+
+    if(user){
+        if(loginNav) loginNav.style.display = "none";
+        if(registerNav) registerNav.style.display = "none";
+        if(logoutNav) logoutNav.style.display = "block";
+    } else {
+        if(loginNav) loginNav.style.display = "block";
+        if(registerNav) registerNav.style.display = "block";
+        if(logoutNav) logoutNav.style.display = "none";
+    }
+
+});
+
+
+// logout function
+function logout(){
+    localStorage.removeItem("loggedInUser");
+    alert("Logged out successfully");
+    location.reload();
+}
+
+
+function filterProducts(category,btn){
+
+lastFilter=category;
+
+let items=document.querySelectorAll(".gallery-item");
+
+items.forEach(item=>{
+
+if(category==="*"){
+item.style.display="block";
+}
+else{
+if(item.classList.contains(category)){
+item.style.display="block";
+}
+else{
+item.style.display="none";
+}
+}
+
+});
+
+let buttons=document.querySelectorAll("#gallery-filters li");
+buttons.forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+
+}
+
+
+
+function showProduct(productKey, element){
+
+const product = products[productKey];
+
+if(!product){
+console.error("Product not found:", productKey);
+return;
+}
+
+document.getElementById("gallery").style.display="none";
+document.getElementById("product-page").style.display="block";
+
+let img = element.querySelector("img").src;
+
+document.getElementById("product-title").innerText = product.title;
+document.getElementById("product-image").src = img;
+
+document.getElementById("product-desc-top").innerText = product.descTop;
+document.getElementById("product-desc-bottom").innerText = product.descBottom;
+
+document.getElementById("price1").innerText = product.price1;
+document.getElementById("price3").innerText = product.price3;
+document.getElementById("price7").innerText = product.price7;
+document.getElementById("price30").innerText = product.price30;
+
+}
+
+
+function goBack(){
+
+document.getElementById("gallery").style.display="block";
+document.getElementById("product-page").style.display="none";
+
+filterProducts(lastFilter,document.querySelector("#gallery-filters li.active"));
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+</script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init();
+</script>
+<script>
+    
+document.addEventListener("DOMContentLoaded", function () {
+
+    let user = localStorage.getItem("loggedInUser");
+
+    let loginNav = document.getElementById("loginNav");
+    let registerNav = document.getElementById("registerNav");
+    let logoutNav = document.getElementById("logoutNav");
+    let profile = document.getElementById("profileIcon");
+
+    if(user){
+        if(loginNav) loginNav.style.display = "none";
+        if(registerNav) registerNav.style.display = "none";
+        if(logoutNav) logoutNav.style.display = "block";
+        if(profile) profile.style.display="block";
+    } else {
+        if(loginNav) loginNav.style.display = "block";
+        if(registerNav) registerNav.style.display = "block";
+        if(logoutNav) logoutNav.style.display = "none";
+        if(profile) profile.style.display="none";
+    }
+
+});
+
+
+// logout function
+function logout(){
+    localStorage.removeItem("loggedInUser");
+    alert("Logged out successfully");
+    location.reload();
+}
+</script>
+<script>
+    const dirToggle = document.getElementById("dirToggle");
+
+// Load saved direction when page opens
+if(localStorage.getItem("direction") === "rtl"){
+    document.documentElement.setAttribute("dir","rtl");
+    if(dirToggle) dirToggle.checked = true;
+}
+
+dirToggle.addEventListener("change", function(){
+
+    if(this.checked){
+        document.documentElement.setAttribute("dir","rtl");
+        localStorage.setItem("direction","rtl");
+    }else{
+        document.documentElement.setAttribute("dir","ltr");
+        localStorage.setItem("direction","ltr");
+    }
+
+});
+
+</script>
+
+<script>
+
+const darkBtn = document.getElementById("darkModeToggle");
+const icon = darkBtn.querySelector("i");
+
+/* load saved mode */
+
+if(localStorage.getItem("darkMode") === "enabled"){
+document.body.classList.add("dark-mode");
+icon.classList.replace("fa-moon","fa-sun");
+}
+
+/* click toggle */
+
+darkBtn.addEventListener("click",()=>{
+
+document.body.classList.toggle("dark-mode");
+
+if(document.body.classList.contains("dark-mode")){
+icon.classList.replace("fa-moon","fa-sun");
+localStorage.setItem("darkMode","enabled");
+}else{
+icon.classList.replace("fa-sun","fa-moon");
+localStorage.setItem("darkMode","disabled");
+}
+
+});
+
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+background-image: url("./wallpaper.jpg"); /* your image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+align-items:center;
+height:100vh;
+}
+
+.login-box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:10px;
+background-color: rgba(0,0,0,0.5) !important;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h2{
+margin-bottom:20px;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+input{
+width:90%; 
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.form-section{
+display:none;
+}
+
+
+
+.white{
+    color:white;
+}
+
+.login-btn{
+background:green;
+width:60%;
+padding:8px;
+font-size:14px;
+display:block;
+margin:10px auto;
+}
+
+
+.input-box{
+position:relative;
+margin:10px 0;
+}
+
+.input-box i{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+color:#555;
+font-size:14px;
+}
+
+.input-box input{
+width:100%;
+padding:10px 10px 10px 50px; /* space for icon */
+border:1px solid #ccc;
+border-radius:5px;
+box-sizing:border-box;
+
+}
+
+.notification{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#28a745;
+color:white;
+padding:15px 30px;
+border-radius:8px;
+display:none;
+font-size:16px;
+z-index:9999;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.notification.error{
+background:#dc3545;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <div id="notification" class="notification"></div>
+
+<h2 class="white">Login</h2>
+
+<button onclick="showUser()">User </button>
+<button onclick="showAdmin()">Admin</button>
+
+<!-- USER FORM (DEFAULT SHOW) -->
+
+<div id="userForm" class="form-section" style="display:block;">
+<div class="input-box">
+<i class="fa-solid fa-envelope"></i>
+<input type="email" id="userEmail" placeholder="Email">
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+<input type="password" id="userPassword" placeholder="Password">
+</div>
+
+<button class="login-btn" onclick="userLogin()">Login</button>
+<p class="white">Don't have an account?
+<a href="register.html" style="color:#00d4ff;">Register</a>
+</p>
+</div>
+
+<!-- ADMIN FORM -->
+
+<div id="adminForm" class="form-section">
+<div class="input-box">
+    <i class="fa-solid fa-envelope"></i>
+<input type="email" id="adminEmail" placeholder="Admin Email">
+</div>
+
+<div class="input-box">
+    <i class="fa-solid fa-lock"></i>
+<input type="password" id="adminPassword" placeholder="Password">
+</div>
+<input type="text" id="adminPasscode" placeholder="Passcode">
+
+<button class="login-btn" onclick="adminLogin()">Login</button>
+
+</div>
+
+</div>
+
+<script>
+
+function showUser(){
+document.getElementById("userForm").style.display="block";
+document.getElementById("adminForm").style.display="none";
+}
+
+function showAdmin(){
+document.getElementById("adminForm").style.display="block";
+document.getElementById("userForm").style.display="none";
+}
+
+
+
+
+function showNotification(message,type){
+
+let notification=document.getElementById("notification");
+
+notification.innerText=message;
+notification.className="notification "+type;
+notification.style.display="block";
+
+setTimeout(function(){
+notification.style.display="none";
+},1000);
+
+}
+
+/* USER LOGIN */
+
+function userLogin(){
+
+let storedUser = JSON.parse(localStorage.getItem("user"));
+
+let email=document.getElementById("userEmail").value;
+let password=document.getElementById("userPassword").value;
+
+if(storedUser && email===storedUser.email && password===storedUser.password){
+    localStorage.setItem("loggedInUser", "true");
+
+showNotification("User Login Successful","success");
+
+setTimeout(()=>{
+window.location.href="index.html";
+},500);
+
+}else{
+
+showNotification("Invalid User Login","error");
+
+}
+
+}
+
+/* ADMIN LOGIN */
+
+function adminLogin(){
+
+let email=document.getElementById("adminEmail").value;
+let password=document.getElementById("adminPassword").value;
+let passcode=document.getElementById("adminPasscode").value;
+
+if(email==="admin@gmail.com" && password==="admin123" && passcode==="9999"){
+
+showNotification("Admin Login Successful","success");
+
+setTimeout(()=>{
+window.location.href="admin.html";
+},1000);
+
+}else{
+
+showNotification("Invalid Admin Login","error");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

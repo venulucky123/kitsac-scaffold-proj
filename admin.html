@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f4f6f9;
+}
+
+/* Layout */
+
+.container{
+display:flex;
+height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:230px;
+background:#1e293b;
+color:white;
+padding-top:20px;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar ul{
+list-style:none;
+padding:0;
+}
+
+.sidebar li{
+padding:15px 20px;
+cursor:pointer;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar li:hover{
+background:#334155;
+}
+
+.sidebar i{
+margin-right:10px;
+}
+
+/* Main content */
+
+.main{
+flex:1;
+padding:25px;
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+/* Cards */
+
+.cards{
+display:flex;
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+flex:1;
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.card h3{
+margin:0;
+text-align:center;
+}
+
+.card span{
+font-size:26px;
+font-weight:bold;
+display:block;
+}
+.table-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+margin-top:20px;
+}
+
+.user-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.user-table th{
+background:#2563eb;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+.user-table td{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+.user-table tr:nth-child(even){
+background:#f8fafc;
+}
+
+.user-table tr:hover{
+background:#e0f2fe;
+transition:0.2s;
+}
+
+.status{
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+color:white;
+}
+
+.status.active{
+background:#22c55e;
+}
+
+.status.inactive{
+background:#ef4444;
+}
+
+
+/* Tables */
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+table th, table td{
+padding:12px;
+border-bottom:1px solid #ddd;
+text-align:left;
+}
+
+table th{
+background:#f1f1f1;
+}
+
+
+.chart-container{
+width:500px;
+height:300px;
+margin-top:30px;
+}
+
+.chart-container canvas{
+width:100% !important;
+height:100% !important;
+}
+
+
+/*orders*/
+.orders-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+margin-top:20px;
+}
+
+.orders-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.orders-table th{
+background:#1e293b;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+.orders-table td{
+padding:12px;
+font-weight:500;
+}
+
+/* Different row color palettes */
+
+.order1{
+background:#ecfdf5;
+}
+
+.order2{
+background:#fef3c7;
+}
+
+.order3{
+background:#e0f2fe;
+}
+
+/* Status badges */
+
+.delivered{
+background:#22c55e;
+color:white;
+padding:5px 10px;
+border-radius:15px;
+font-size:12px;
+}
+
+.pending{
+background:#f59e0b;
+color:white;
+padding:5px 10px;
+border-radius:15px;
+font-size:12px;
+}
+
+.processing{
+background:#3b82f6;
+color:white;
+padding:5px 10px;
+border-radius:15px;
+font-size:12px;
+}
+
+.orders-table tr:hover{
+transform:scale(1.01);
+transition:0.2s;
+}
+
+.charts-row{
+display:flex;
+gap:20px;
+margin-top:20px;
+}
+
+.chart-box{
+flex:1;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+height:320px;
+}
+
+.chart-box canvas{
+width:100% !important;
+height:100% !important;
+}
+
+
+.messages-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+margin-top:20px;
+}
+
+.messages-table{
+width:100%;
+border-collapse:collapse;
+}
+
+.messages-table th{
+background:#0f766e;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+.messages-table td{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+.messages-table tr:nth-child(even){
+background:#f0fdfa;
+}
+
+.messages-table tr:hover{
+background:#ccfbf1;
+transition:0.2s;
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Admin</h2>
+
+<ul>
+
+<li onclick="showPage('analytics')">
+<i class="fa-solid fa-chart-line"></i> Analytics
+</li>
+
+<li onclick="showPage('users')">
+<i class="fa-solid fa-users"></i> Users
+</li>
+
+<li onclick="showPage('orders')">
+<i class="fa-solid fa-box"></i> Orders
+</li>
+
+<li onclick="showPage('messages')">
+<i class="fa-solid fa-envelope"></i> Messages
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+<!-- ANALYTICS -->
+
+<div id="analytics" class="page active">
+
+<h2>Analytics Dashboard</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Users</h3>
+<span>1,245</span>
+</div>
+
+<div class="card">
+<h3>Orders</h3>
+<span>320</span>
+</div>
+
+<div class="card">
+<h3>Revenue</h3>
+<span>$12,450</span>
+</div>
+
+</div>
+<div class='charts-row'>
+    <div class="chart-box">
+    <canvas id="salesChart"></canvas>
+</div>
+
+<div class="chart-box">
+<canvas id="salesTrend"></canvas>
+</div>
+</div>
+</div>
+
+<!-- USERS -->
+
+<div id="users" class="page">
+
+<h2>User Management</h2>
+
+<div class="table-card">
+
+<table class="user-table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Rahul</td>
+<td>rahul@email.com</td>
+<td><span class="status active">Active</span></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Sneha</td>
+<td>sneha@email.com</td>
+<td><span class="status active">Active</span></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Amit</td>
+<td>amit@email.com</td>
+<td><span class="status inactive">Inactive</span></td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ORDERS -->
+
+<div id="orders" class="page">
+
+<h2>📦 Orders Dashboard</h2>
+
+<div class="orders-card">
+
+<table class="orders-table">
+
+<tr>
+<th>Order ID</th>
+<th>Customer</th>
+<th>Product</th>
+<th>Status</th>
+</tr>
+
+<tr class="order1">
+<td>#1021</td>
+<td>👤 Ravi</td>
+<td>🔧 Scaffolding Set</td>
+<td><span class="delivered">Delivered</span></td>
+</tr>
+
+<tr class="order2">
+<td>#1022</td>
+<td>👤 Kiran</td>
+<td>🏗 Steel Frame</td>
+<td><span class="pending">Pending</span></td>
+</tr>
+
+<tr class="order3">
+<td>#1023</td>
+<td>👤 Anita</td>
+<td>🔩 Clamp Set</td>
+<td><span class="processing">Processing</span></td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- MESSAGES -->
+
+<div id="messages" class="page">
+
+<h2>💬 Messages</h2>
+
+<div class="messages-card">
+
+<table class="messages-table">
+
+<tr>
+<th>👤 Name</th>
+<th>📧 Email</th>
+<th>📞 Contact No</th>
+<th>💬 Message</th>
+</tr>
+
+<tr>
+<td>Rohit Kumar</td>
+<td>rohit@email.com</td>
+<td>9876543210</td>
+<td>Need scaffolding rental for 10 days.</td>
+</tr>
+
+<tr>
+<td>Priya Patel</td>
+<td>priya@email.com</td>
+<td>9123456780</td>
+<td>Please send quotation for bulk materials.</td>
+</tr>
+
+<tr>
+<td>Arjun Kumar</td>
+<td>arjun@email.com</td>
+<td>9988776655</td>
+<td>Do you provide delivery service?</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+function showPage(pageId){
+
+let pages=document.querySelectorAll(".page");
+
+pages.forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(pageId).classList.add("active");
+
+}
+
+/* Chart */
+
+const ctx=document.getElementById('salesChart');
+
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Jan','Feb','Mar','Apr'],
+datasets:[{
+label:'Monthly Orders',
+data:[30,50,40,60,]
+}]
+},
+options:{
+responsive:true
+}
+});
+
+</script>
+
+<script>
+const salesctx = document.getElementById('salesTrend');
+
+new Chart(salesctx, {
+type: 'line',
+
+data: {
+labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+
+datasets: [{
+label: 'Sales ($)',
+data: [5000, 7000, 6000, 9000, 8000, 11000],
+borderColor: '#2563eb',
+backgroundColor: 'rgba(37,99,235,0.2)',
+fill: true,
+tension: 0.4,
+pointRadius:5
+}]
+},
+
+options:{
+responsive:true,
+maintainAspectRatio:false,
+
+plugins:{
+legend:{
+display:true
+}
+},
+
+scales:{
+y:{
+beginAtZero:true
+}
+}
+
+}
+
+});
+</script>
+</body>
+</html>

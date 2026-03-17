@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Details</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    /* Gradient background */
+    background: linear-gradient(135deg, #c0cad3, #f4f6f9);
+}
+
+/* Optional: add subtle shadow to main content and sidebar */
+.main-content, .sidebar {
+    background: white; /* keep content readable */
+    box-shadow: 0 4px 15px rgba(234, 230, 230, 0.1);
+}
+
+/* Optional: rounded corners */
+.main-content, .sidebar {
+    border-radius: 5px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    gap:30px;
+    padding:40px 0;
+}
+
+.main-content{
+    flex:3;
+    background:white;
+    padding:25px;
+   
+    min-height:400px;
+}
+
+
+
+/* SIDEBAR */
+
+.sidebar{
+flex:1;
+padding:20px;
+border-radius:10px;
+
+background: linear-gradient(180deg,
+#ff7e5f,
+#ff9966,
+#ff5f9e,
+#8a5cff,
+#3cc3ff);
+
+color:white;
+height:600px;
+}
+
+.sidebar h3{
+margin-bottom:20px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+/* Blog cards */
+
+.sidebar-card{
+
+background:white;
+color:#333;
+padding:12px;
+border-radius:10px;
+margin-bottom:12px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+
+cursor:pointer;
+transition:0.3s;
+
+}
+
+.sidebar-card:hover{
+transform:translateY(-3px);
+}
+
+.sidebar-card small{
+display:block;
+color:#777;
+font-size:12px;
+margin-top:3px;
+}
+
+/* icons */
+
+.sidebar-icon{
+font-size:20px;
+margin-right:8px;
+}
+
+.icon-yellow{ color:#ffb300; }
+.icon-blue{ color:#2196f3; }
+.icon-gray{ color:#666; }
+
+/* tags */
+
+.tags span{
+
+padding:6px 12px;
+border-radius:20px;
+color:white;
+font-size:12px;
+margin-right:5px;
+display:inline-block;
+margin-top:5px;
+
+}
+
+.tag-blue{ background:#2ea3f2; }
+.tag-orange{ background:#ff9800; }
+.tag-pink{ background:#e91e63; }
+
+/* similar posts */
+
+.similar-post{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.similar-post img{
+width:70px;
+height:45px;
+border-radius:5px;
+object-fit:cover;
+}
+
+.similar-post p{
+font-size:13px;
+margin:0;
+}
+.main-content img{
+    width:100%;
+    max-height:200px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.date-time{
+    font-size:14px;
+    color:#777;
+    margin-bottom:15px;
+}
+
+.share-buttons{
+    margin-bottom:20px;
+}
+
+.share-buttons a{
+    text-decoration:none;
+    color:white;
+    padding:8px 12px;
+    margin-right:10px;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.share-twitter{ background:#1DA1F2; }
+.share-instagram{ background:#C13584; }
+.share-whatsapp{ background:#25D366; }
+
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    text-decoration:none;
+    color:#ff6600;
+    font-size:18px;
+}
+
+h1{
+    color:#222;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#ff6600;
+    margin-top:20px;
+}
+
+p{
+    line-height:1.7;
+    color:#555;
+}
+
+ul{
+    margin-left:20px;
+    margin-bottom:15px;
+    color:#555;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="main-content" id="mainContent">
+        <a href="blog.html" class="back-btn">← Back to Blog List</a>
+        <!-- Blog content will be inserted here -->
+    </div>
+
+    <div class="sidebar">
+
+<h3>ALL BLOGS</h3>
+
+<div class="sidebar-card" onclick="showBlog(0)">
+<div>
+<i class="fa-solid fa-helmet-safety sidebar-icon icon-yellow"></i>
+<strong>Scaffold Safety Tips</strong>
+<small>Learn essential safety practices</small>
+</div>
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+
+<div class="sidebar-card" onclick="showBlog(1)">
+<div>
+<i class="fa-solid fa-toolbox sidebar-icon icon-blue"></i>
+<strong>Rental Equipment Guide</strong>
+<small>Pick the right scaffolding tools</small>
+</div>
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+
+<div class="sidebar-card" onclick="showBlog(2)">
+<div>
+<i class="fa-solid fa-building sidebar-icon icon-gray"></i>
+<strong>Construction Planning</strong>
+<small>Save time and cost</small>
+</div>
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+
+
+<h3 style="margin-top:25px;">Popular Tags</h3>
+
+<div class="tags">
+<span class="tag-blue">Safety</span>
+<span class="tag-orange">Rental</span>
+<span class="tag-pink">Equipment</span>
+</div>
+
+
+<h3 style="margin-top:25px;">Similar Posts</h3>
+
+<div class="similar-post">
+<img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd">
+<p>Scaffold Safety Tips</p>
+</div>
+
+<div class="similar-post">
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e">
+<p>Construction Equipment</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+// Array of blog contents
+const blogs = [
+    {
+        title: "Scaffold Safety Tips",
+        date: "March 14, 2026 09:00 AM",
+        img: "https://images.unsplash.com/photo-1504307651254-35680f356dfd",
+        content: `<p>Proper scaffold safety reduces accidents and improves productivity. Always inspect scaffold materials before installation.</p>
+                  <h2>Top Safety Tips</h2>
+                  <ul>
+                      <li>Always inspect scaffolding before use.</li>
+                      <li>Use guardrails and harnesses where necessary.</li>
+                      <li>Ensure proper load capacity for materials and workers.</li>
+                      <li>Keep platforms clean and free from debris.</li>
+                  </ul>
+                  <p>Remember, safety doesn’t slow you down—it ensures you can finish projects efficiently and without incidents.</p>`
+    },
+    {
+        title: "Rental Equipment Guide",
+        date: "March 10, 2026 11:30 AM",
+        img: "https://images.unsplash.com/photo-1517048676732-d65bc937f952",
+        content: `<p>Choosing the right scaffold rental equipment can drastically improve work efficiency and safety.</p>
+                  <h2>Tips for Choosing Rental Equipment</h2>
+                  <ul>
+                      <li>Check load capacity and compatibility with your project.</li>
+                      <li>Inspect for wear and damage before use.</li>
+                      <li>Choose modular systems for flexibility.</li>
+                      <li>Rent from certified and reliable suppliers.</li>
+                  </ul>
+                  <p>With the right equipment, your project runs smoothly, saving both time and money.</p>`
+    },
+    {
+        title: "Construction Planning",
+        date: "March 5, 2026 02:15 PM",
+        img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e",
+        content: `<p>Effective construction planning is key to completing projects on time and within budget.</p>
+                  <h2>Planning Tips for Scaffold Use</h2>
+                  <ul>
+                      <li>Map out scaffold locations in advance.</li>
+                      <li>Consider worker access and safety routes.</li>
+                      <li>Plan for delivery and storage of scaffolding parts.</li>
+                      <li>Coordinate with project timelines to avoid delays.</li>
+                  </ul>
+                  <p>Good planning ensures your site runs efficiently and keeps all workers safe.</p>`
+    }
+];
+
+// Function to get URL parameter
+function getQueryParam(param){
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+}
+
+// Function to show a blog
+function showBlog(index){
+    const blog = blogs[index];
+    const main = document.getElementById('mainContent');
+    main.innerHTML = `<a href="blog.html" class="back-btn">← Back to Blog List</a>
+                      <img src="${blog.img}" alt="${blog.title}">
+                      <div class="date-time">Published: ${blog.date}</div>
+                      <div class="share-buttons">
+                        <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(blog.title)}" target="_blank" class="share-twitter">Twitter
+                        <i class="fa-brands fa-x-twitter"></i> </a>
+                        <a href="https://www.instagram.com/" target="_blank" class="share-instagram">Instagram  <i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(blog.title)}" target="_blank" class="share-whatsapp">WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+                      </div>
+                      <h1>${blog.title}</h1>
+                      ${blog.content}`;
+}
+
+// Get blog index from URL, default to 0
+const blogIndex = getQueryParam('blog') || 0;
+showBlog(blogIndex);
+</script>
+<script src="script.js"></script>
+</body>
+</html>

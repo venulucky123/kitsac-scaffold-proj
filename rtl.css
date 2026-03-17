@@ -1,0 +1,50 @@
+/* Enable RTL globally */
+html[dir="rtl"]{
+direction: rtl;
+text-align: right;
+}
+
+/* Flip layouts */
+html[dir="rtl"] .container{
+flex-direction: row-reverse;
+}
+
+/* Navbar alignment */
+html[dir="rtl"] .navbar{
+flex-direction: row-reverse;
+}
+
+/* Sidebar icons */
+html[dir="rtl"] .sidebar i{
+margin-left:10px;
+margin-right:0;
+}
+
+/* Tables */
+html[dir="rtl"] table th,
+html[dir="rtl"] table td{
+text-align:right;
+}
+
+/* Forms */
+html[dir="rtl"] input,
+html[dir="rtl"] textarea{
+text-align:right;
+}
+
+[dir="rtl"]{
+    direction: rtl;
+}
+
+[dir="ltr"]{
+    direction: ltr;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] div{
+    direction: rtl;
+    text-align:right;
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    
+ body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background-image: url("./wallpaper.jpg"); /* your image */
+font-family: Arial, Helvetica, sans-serif;
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+}
+
+/* register card */
+.container{
+
+background-color: rgba(0,0,0,0.5) !important;
+padding:30px;
+width:340px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+/* heading */
+h2{
+margin-bottom:20px;
+color:#5a4fcf;
+}
+
+/* inputs */
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+input:focus{
+border-color:#8e5ae8;
+outline:none;
+box-shadow:0 0 5px rgba(142,90,232,0.4);
+}
+
+/* register button */
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+background: linear-gradient(90deg,#6a85f1,#8e5ae8);
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background: linear-gradient(90deg,#5a74e6,#7c4ce3);
+}
+
+/* login link */
+p{
+margin-top:15px;
+}
+
+a{
+text-decoration:none;
+color:#6a85f1;
+font-weight:bold;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+
+
+
+/* input box with icon */
+.input-box{
+position:relative;
+margin:10px 0;
+}
+
+.input-box i{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+color:#6a85f1;
+}
+
+.input-box input{
+width:100%;
+padding:10px 10px 10px 40px;
+border:1px solid #ccc;
+border-radius:5px;
+box-sizing:border-box;
+}
+</style>
+
+<body>
+<div class="container">
+<h2>User Register</h2>
+<div id="notification" class="notification"></div>
+
+<form id="registerForm">
+
+<div class="input-box">
+<i class="fa-solid fa-user"></i>
+<input type="text" id="fullname" placeholder="Full Name" required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-envelope"></i>
+<input type="email" id="email" placeholder="Email" required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+<input type="password" id="password" placeholder="Password" required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-phone"></i>
+<input type="text" id="mobile" placeholder="Mobile Number" required>
+</div>
+<button type="submit">Register</button>
+
+</form>
+
+<p style="color:white;">Already registered? <a href="login.html" style="color:#00d4ff;">Login</a></p>
+
+</div>
+
+<script>
+
+document.getElementById("registerForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let user = {
+fullname: document.getElementById("fullname").value,
+email: document.getElementById("email").value,
+password: document.getElementById("password").value,
+mobile: document.getElementById("mobile").value
+};
+
+localStorage.setItem("user", JSON.stringify(user));
+
+alert("Registration Successful");
+
+window.location.href = "login.html";
+
+});
+
+</script>
+
+</body>
+</html>
